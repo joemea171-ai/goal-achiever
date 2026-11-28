@@ -147,12 +147,11 @@
             transform: scale(0.95);
         }
 
-        /* NEW: Positioned perfectly in the bottom-left of the Splash Screen */
         .hb-intelligence-splash {
             position: absolute;
-            bottom: 25px;
-            left: 25px;
-            font-size: 13px;
+            bottom: 50px;
+            left: 30px;
+            font-size: 14px;
             font-weight: 800;
             font-style: italic;
             letter-spacing: 1.5px;
@@ -160,7 +159,8 @@
             background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            opacity: 0.8;
+            opacity: 0.9;
+            z-index: 10;
         }
 
         .hidden {
@@ -597,7 +597,7 @@
         <p class="start-subtitle">Are you ready to<br>Achieve your Goal!</p>
         <button class="start-btn" onclick="enterApp()">Let's Go 🚀</button>
         
-        <!-- MOVED HERE: Bottom left corner of the Splash Screen -->
+        <!-- Bottom left corner of the Splash Screen -->
         <span class="hb-intelligence-splash">Trials of HB Intelligence</span>
     </div>
 
