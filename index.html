@@ -60,21 +60,125 @@
             word-wrap: break-word;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             background-color: var(--bg-dark);
             background-image: var(--bg-gradient);
             background-attachment: fixed;
             color: var(--text-main);
-            padding: 25px 15px 40px 15px; 
+            padding: 0; 
             max-width: 100%;
             overflow-x: hidden; 
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
+        }
+
+        /* ========================================== */
+        /* --- START SCREEN (SPLASH) --- */
+        /* ========================================== */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .start-screen::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(from 0deg, transparent, var(--accent-1), transparent, var(--accent-2), transparent);
+            animation: rotateBg 8s linear infinite;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .start-title {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            animation: slideDown 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .start-subtitle {
+            font-size: 20px;
+            color: var(--text-main);
+            margin-bottom: 50px;
+            font-weight: 400;
+            line-height: 1.5;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .start-btn {
+            padding: 18px 50px;
+            font-size: 20px;
+            font-weight: 800;
+            color: #000;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px var(--accent-1);
+            animation: pulseBtn 2s infinite, fadeInUp 1s ease 0.6s both;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .start-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* NEW: Positioned perfectly in the bottom-left of the Splash Screen */
+        .hb-intelligence-splash {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            font-size: 13px;
+            font-weight: 800;
+            font-style: italic;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.8;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(1.1);
+        }
+
+        /* ========================================== */
+        /* --- MAIN APP CONTENT --- */
+        /* ========================================== */
+        .main-content {
+            padding: 25px 15px 40px 15px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            animation: fadeIn 1s ease;
         }
 
         /* --- TOP BAR --- */
@@ -83,7 +187,6 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 25px; 
-            animation: slideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
             width: 100%;
             max-width: 500px;
             margin-left: auto;
@@ -115,15 +218,10 @@
             gap: 6px;
         }
 
-        .theme-toggle:active {
-            transform: scale(0.95);
-        }
-
         /* --- HEADER --- */
         .app-header {
             text-align: center;
             margin-bottom: 30px; 
-            animation: slideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
             width: 100%;
             max-width: 500px;
             margin-left: auto;
@@ -151,7 +249,6 @@
             border-radius: 25px;
             box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
             margin-bottom: 25px; 
-            animation: fadeInUp 0.6s ease;
             width: 100%;
             max-width: 500px;
             margin-left: auto;
@@ -172,9 +269,7 @@
         }
 
         /* --- INPUTS --- */
-        .form-group {
-            margin-bottom: 25px;
-        }
+        .form-group { margin-bottom: 25px; }
 
         label {
             display: block;
@@ -216,7 +311,6 @@
             border-radius: 18px;
             padding: 15px 10px;
             text-align: center;
-            transition: transform 0.2s;
         }
 
         .mini-card .title {
@@ -285,15 +379,11 @@
             text-transform: uppercase;
             letter-spacing: 1px;
             cursor: pointer;
-            transition: all 0.3s;
             box-shadow: 0 8px 25px rgba(0, 243, 255, 0.3);
             margin-top: 10px;
         }
 
-        .btn-save-payday:active {
-            transform: scale(0.96);
-            box-shadow: 0 3px 10px rgba(0, 243, 255, 0.1);
-        }
+        .btn-save-payday:active { transform: scale(0.96); }
 
         .btn-reset {
             width: 100%;
@@ -308,12 +398,6 @@
             font-weight: 600;
             cursor: pointer;
             opacity: 0.7;
-            transition: opacity 0.3s;
-        }
-
-        .btn-reset:hover {
-            opacity: 1;
-            background: rgba(255, 0, 85, 0.1);
         }
 
         /* --- WEEK COUNTDOWN TRACKER --- */
@@ -329,10 +413,7 @@
             box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
         }
 
-        .week-display {
-            text-align: center;
-            flex: 1;
-        }
+        .week-display { text-align: center; flex: 1; }
 
         .week-display .label {
             font-size: 12px;
@@ -382,20 +463,10 @@
             margin-bottom: 5px;
         }
 
-        .money-box .amount {
-            font-size: 22px;
-            font-weight: 800;
-        }
+        .money-box .amount { font-size: 22px; font-weight: 800; }
 
-        .target-box .amount {
-            color: var(--accent-1); 
-            text-shadow: 0 0 10px var(--accent-1);
-        }
-
-        .saved-box .amount {
-            color: var(--accent-2); 
-            text-shadow: 0 0 10px var(--accent-2);
-        }
+        .target-box .amount { color: var(--accent-1); text-shadow: 0 0 10px var(--accent-1); }
+        .saved-box .amount { color: var(--accent-2); text-shadow: 0 0 10px var(--accent-2); }
 
         .remaining-box {
             background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 0, 0, 0.2));
@@ -423,10 +494,7 @@
         }
 
         /* --- PROGRESS BAR --- */
-        .goal-progress-container {
-            margin-bottom: 10px;
-            width: 100%;
-        }
+        .goal-progress-container { margin-bottom: 10px; width: 100%; }
         
         .goal-labels {
             display: flex;
@@ -464,11 +532,13 @@
             margin-top: auto;
             padding-top: 40px;
             padding-bottom: 30px;
-            animation: fadeInUp 1s ease 0.3s both;
             width: 100%;
             max-width: 500px;
             margin-left: auto;
             margin-right: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .creator-badge {
@@ -480,26 +550,9 @@
             font-size: 13px;
             color: var(--text-muted);
             letter-spacing: 1px;
-            backdrop-filter: blur(10px);
         }
 
-        .creator-badge strong {
-            color: var(--text-main);
-            font-weight: 800;
-        }
-
-        .hb-intelligence {
-            display: block;
-            margin-top: 15px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0.8;
-        }
+        .creator-badge strong { color: var(--text-main); font-weight: 800; }
 
         /* --- ANIMATIONS --- */
         @keyframes fadeInUp {
@@ -512,122 +565,160 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes rotateBg {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
         @keyframes pulseGlow {
             from { box-shadow: 0 0 10px rgba(0, 243, 255, 0.1); }
             to { box-shadow: 0 0 25px rgba(0, 243, 255, 0.4); }
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(0, 243, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 243, 255, 0); }
         }
     </style>
 </head>
 <body data-theme="cyberpunk">
 
-    <!-- Top Bar -->
-    <div class="top-bar">
-        <div class="dev-tag">Dev: JomexKing</div>
-        <button class="theme-toggle" onclick="cycleTheme()">
-            <span id="theme-icon">🌙</span> <span id="theme-name">Cyberpunk</span>
-        </button>
-    </div>
-
-    <header class="app-header">
-        <h1>Goal Achiever</h1>
-    </header>
-
-    <!-- PAYDAY CALCULATOR (TOP) -->
-    <div class="glass-card" style="animation-delay: 0.1s;">
-        <div class="section-title">Payday Calculator</div>
+    <!-- ========================================== -->
+    <!-- NEW START SCREEN (SHOWS ON LOAD) -->
+    <!-- ========================================== -->
+    <div class="start-screen" id="startScreen">
+        <h1 class="start-title">Goal Achiever</h1>
+        <p class="start-subtitle">Are you ready to<br>Achieve your Goal!</p>
+        <button class="start-btn" onclick="enterApp()">Let's Go 🚀</button>
         
-        <div class="form-group">
-            <label>Enter Your Weekly Salary ($)</label>
-            <input type="number" id="weekly-salary" placeholder="e.g. 700" oninput="calculateBudget()">
-        </div>
-
-        <div class="budget-grid">
-            <div class="mini-card glow-wife">
-                <div class="title">Wife's Needs</div>
-                <div class="amount" id="wife-budget">$0.00</div>
-                <div class="percent-tag">28.5%</div>
-            </div>
-            <div class="mini-card glow-personal">
-                <div class="title">Personal Needs</div>
-                <div class="amount" id="personal-budget">$0.00</div>
-                <div class="percent-tag">21.5%</div>
-            </div>
-        </div>
-
-        <div class="mini-card glow-savings" style="margin-bottom: 15px;">
-            <div class="title">Weekly Savings (The Rest)</div>
-            <div class="amount" id="weekly-savings">$0.00</div>
-            <div class="percent-tag">50%</div>
-        </div>
-
-        <!-- REQUIRED WEEKLY SAVINGS BOX -->
-        <div class="required-box">
-            <div class="title">Required Every Payday (To Hit $18k)</div>
-            <div class="amount" id="required-per-payday">$0.00</div>
-        </div>
-
-        <button class="btn-save-payday" onclick="logPayday()">Log Payday & Advance Week</button>
+        <!-- MOVED HERE: Bottom left corner of the Splash Screen -->
+        <span class="hb-intelligence-splash">Trials of HB Intelligence</span>
     </div>
 
-    <!-- MAIN GOAL TRACKER (BOTTOM) -->
-    <div class="glass-card">
-        <div class="section-title">
-            <span>Payday Countdown</span>
-            <span style="color: var(--accent-1); font-size: 12px;">9 Months / 39 Weeks</span>
+    <!-- ========================================== -->
+    <!-- MAIN APP CONTENT -->
+    <!-- ========================================== -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="dev-tag">Dev: JomexKing</div>
+            <button class="theme-toggle" onclick="cycleTheme()">
+                <span id="theme-icon">🌙</span> <span id="theme-name">Cyberpunk</span>
+            </button>
         </div>
 
-        <!-- Week Counter -->
-        <div class="countdown-container">
-            <div class="week-display">
-                <div class="label">Current Week</div>
-                <div class="number" id="current-week-display">1</div>
+        <header class="app-header">
+            <h1>Goal Achiever</h1>
+        </header>
+
+        <!-- PAYDAY CALCULATOR -->
+        <div class="glass-card">
+            <div class="section-title">Payday Calculator</div>
+            
+            <div class="form-group">
+                <label>Enter Your Weekly Salary ($)</label>
+                <input type="number" id="weekly-salary" placeholder="e.g. 700" oninput="calculateBudget()">
             </div>
-            <div class="week-divider"></div>
-            <div class="week-display">
-                <div class="label">Weeks Left</div>
-                <div class="number" id="weeks-left-display">38</div>
+
+            <div class="budget-grid">
+                <div class="mini-card glow-wife">
+                    <div class="title">Wife's Needs</div>
+                    <div class="amount" id="wife-budget">$0.00</div>
+                    <div class="percent-tag">28.5%</div>
+                </div>
+                <div class="mini-card glow-personal">
+                    <div class="title">Personal Needs</div>
+                    <div class="amount" id="personal-budget">$0.00</div>
+                    <div class="percent-tag">21.5%</div>
+                </div>
+            </div>
+
+            <div class="mini-card glow-savings" style="margin-bottom: 15px;">
+                <div class="title">Weekly Savings (The Rest)</div>
+                <div class="amount" id="weekly-savings">$0.00</div>
+                <div class="percent-tag">50%</div>
+            </div>
+
+            <div class="required-box">
+                <div class="title">Required Every Payday (To Hit $18k)</div>
+                <div class="amount" id="required-per-payday">$0.00</div>
+            </div>
+
+            <button class="btn-save-payday" onclick="logPayday()">Log Payday & Advance Week</button>
+        </div>
+
+        <!-- MAIN GOAL TRACKER -->
+        <div class="glass-card">
+            <div class="section-title">
+                <span>Payday Countdown</span>
+                <span style="color: var(--accent-1); font-size: 12px;">9 Months / 39 Weeks</span>
+            </div>
+
+            <div class="countdown-container">
+                <div class="week-display">
+                    <div class="label">Current Week</div>
+                    <div class="number" id="current-week-display">1</div>
+                </div>
+                <div class="week-divider"></div>
+                <div class="week-display">
+                    <div class="label">Weeks Left</div>
+                    <div class="number" id="weeks-left-display">38</div>
+                </div>
+            </div>
+
+            <div class="money-tracker">
+                <div class="money-box target-box">
+                    <div class="title">Target Goal</div>
+                    <div class="amount" id="target-display">$18,000.00</div>
+                </div>
+                <div class="money-box saved-box">
+                    <div class="title">Total Saved</div>
+                    <div class="amount" id="total-saved-display">$0.00</div>
+                </div>
+                <div class="remaining-box">
+                    <div class="title">Amount Remaining to Goal</div>
+                    <div class="amount" id="remaining-display">$18,000.00</div>
+                </div>
+            </div>
+
+            <div class="goal-labels">
+                <span>Progress</span>
+                <span id="progress-percent-text">0%</span>
+            </div>
+            <div class="goal-progress-container">
+                <div class="progress-track">
+                    <div class="progress-fill" id="main-progress-bar"></div>
+                </div>
             </div>
         </div>
 
-        <!-- THE GOAL TRACKER SLOTS (NOW STACKED FULL WIDTH) -->
-        <div class="money-tracker">
-            <div class="money-box target-box">
-                <div class="title">Target Goal</div>
-                <div class="amount" id="target-display">$18,000.00</div>
-            </div>
-            <div class="money-box saved-box">
-                <div class="title">Total Saved</div>
-                <div class="amount" id="total-saved-display">$0.00</div>
-            </div>
-            <div class="remaining-box">
-                <div class="title">Amount Remaining to Goal</div>
-                <div class="amount" id="remaining-display">$18,000.00</div>
-            </div>
-        </div>
+        <button class="btn-reset" onclick="resetAllData()">Reset All Data</button>
 
-        <!-- Progress Bar -->
-        <div class="goal-labels">
-            <span>Progress</span>
-            <span id="progress-percent-text">0%</span>
-        </div>
-        <div class="goal-progress-container">
-            <div class="progress-track">
-                <div class="progress-fill" id="main-progress-bar"></div>
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="creator-badge">
+                Created by <strong>JomexKing</strong>
             </div>
-        </div>
+        </footer>
     </div>
-
-    <button class="btn-reset" onclick="resetAllData()">Reset All Data</button>
-
-    <!-- Footer -->
-    <footer class="app-footer">
-        <div class="creator-badge">
-            Created by <strong>JomexKing</strong>
-        </div>
-        <span class="hb-intelligence">Trials of HB Intelligence</span>
-    </footer>
 
     <script>
+        // --- SPLASH SCREEN LOGIC ---
+        function enterApp() {
+            const startScreen = document.getElementById('startScreen');
+            startScreen.classList.add('hidden');
+            
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+            }, 800);
+        }
+
         // --- THEME LOGIC ---
         const themes = ['cyberpunk', 'ocean', 'crimson'];
         const themeNames = { cyberpunk: 'Cyberpunk', ocean: 'Ocean', crimson: 'Crimson' };
@@ -650,17 +741,17 @@
         }
 
         // --- PERCENTAGE CONFIGURATION ---
-        const WIFE_PERCENT = 0.285;     // 28.5%
-        const PERSONAL_PERCENT = 0.215; // 21.5%
-        const SAVINGS_PERCENT = 0.50;   // 50%
+        const WIFE_PERCENT = 0.285;     
+        const PERSONAL_PERCENT = 0.215; 
+        const SAVINGS_PERCENT = 0.50;   
         
         const TARGET_GOAL = 18000;
         const TIMEFRAME_MONTHS = 9;
-        const TOTAL_WEEKS = Math.round(TIMEFRAME_MONTHS * 4.33); // 39 Weeks
+        const TOTAL_WEEKS = Math.round(TIMEFRAME_MONTHS * 4.33); 
         
         const REQUIRED_WEEKLY_AMOUNT = TARGET_GOAL / TOTAL_WEEKS;
 
-        // --- CURRENCY FORMATTER FUNCTION ---
+        // --- CURRENCY FORMATTER ---
         function formatMoney(amount) {
             return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
@@ -673,9 +764,7 @@
             applyTheme(currentTheme);
             updateDashboard();
             document.getElementById('weekly-salary').value = 700;
-            
             document.getElementById('required-per-payday').innerText = formatMoney(REQUIRED_WEEKLY_AMOUNT);
-            
             calculateBudget();
         };
 
@@ -730,8 +819,6 @@
             }, 2500);
 
             updateDashboard();
-            
-            // Scroll down to the tracker card smoothly
             window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
         }
 
