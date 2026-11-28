@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goal Achiever</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+        /* --- THEMES --- */
+        :root, [data-theme="cyberpunk"] {
+            --bg-dark: #070b14;
+            --card-bg: rgba(20, 30, 48, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --accent-1: #00f3ff; 
+            --accent-2: #b900ff; 
+            --accent-3: #00ff88; 
+            --accent-4: #ff0055; 
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+            --input-bg: rgba(0, 0, 0, 0.3);
+            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(185, 0, 255, 0.08) 0%, transparent 50%);
+        }
+
+        [data-theme="ocean"] {
+            --bg-dark: #f0f8ff;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 119, 255, 0.2);
+            --accent-1: #0077ff; 
+            --accent-2: #00d4ff; 
+            --accent-3: #00c853; 
+            --accent-4: #ff4081; 
+            --text-main: #1a1a1a;
+            --text-muted: #555555;
+            --input-bg: rgba(0, 0, 0, 0.05);
+            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(0, 119, 255, 0.1) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+        }
+
+        [data-theme="crimson"] {
+            --bg-dark: #140505;
+            --card-bg: rgba(40, 10, 10, 0.8);
+            --border-color: rgba(255, 215, 0, 0.2);
+            --accent-1: #ffd700; 
+            --accent-2: #ff4500; 
+            --accent-3: #00ff88; 
+            --accent-4: #ff0055; 
+            --text-main: #ffffff;
+            --text-muted: #a89494;
+            --input-bg: rgba(0, 0, 0, 0.4);
+            --bg-gradient: radial-gradient(circle at 15% 50%, rgba(255, 215, 0, 0.08) 0%, transparent 50%), radial-gradient(circle at 85% 30%, rgba(255, 69, 0, 0.08) 0%, transparent 50%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+            overflow-wrap: break-word; 
+            word-wrap: break-word;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            padding: 25px 15px 40px 15px; 
+            max-width: 100%;
+            overflow-x: hidden; 
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px; 
+            animation: slideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .dev-tag {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--accent-1);
+            text-transform: uppercase;
+            text-shadow: 0 0 10px var(--accent-1);
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.95);
+        }
+
+        /* --- HEADER --- */
+        .app-header {
+            text-align: center;
+            margin-bottom: 30px; 
+            animation: slideDown 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s both;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .app-header h1 {
+            font-size: 34px;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* --- GLASS CARDS --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            margin-bottom: 25px; 
+            animation: fadeInUp 0.6s ease;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-title {
+            font-size: 15px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            font-weight: 600;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* --- INPUTS --- */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 18px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-main);
+            transition: all 0.3s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+
+        /* --- BUDGET CARDS --- */
+        .budget-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .mini-card {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 15px 10px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .mini-card .title {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mini-card .amount {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .mini-card .percent-tag {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .glow-wife .amount { color: var(--accent-4); text-shadow: 0 0 15px var(--accent-4); }
+        .glow-personal .amount { color: var(--accent-3); text-shadow: 0 0 15px var(--accent-3); }
+        .glow-savings .amount { color: var(--accent-1); text-shadow: 0 0 15px var(--accent-1); }
+
+        /* --- REQUIRED SAVINGS BOX --- */
+        .required-box {
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.15), rgba(0, 0, 0, 0.3));
+            border: 1px solid var(--accent-1);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            animation: pulseGlow 2s infinite alternate;
+        }
+
+        .required-box .title {
+            font-size: 12px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .required-box .amount {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--accent-1);
+            text-shadow: 0 0 15px var(--accent-1);
+        }
+
+        /* --- BUTTONS --- */
+        .btn-save-payday {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            color: #000;
+            border: none;
+            border-radius: 18px;
+            font-size: 16px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(0, 243, 255, 0.3);
+            margin-top: 10px;
+        }
+
+        .btn-save-payday:active {
+            transform: scale(0.96);
+            box-shadow: 0 3px 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .btn-reset {
+            width: 100%;
+            max-width: 500px;
+            margin: 15px auto 0 auto;
+            background: transparent;
+            color: var(--accent-4);
+            border: 1px solid var(--accent-4);
+            padding: 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .btn-reset:hover {
+            opacity: 1;
+            background: rgba(255, 0, 85, 0.1);
+        }
+
+        /* --- WEEK COUNTDOWN TRACKER --- */
+        .countdown-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .week-display {
+            text-align: center;
+            flex: 1;
+        }
+
+        .week-display .label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .week-display .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-1);
+            text-shadow: 0 0 15px var(--accent-1);
+        }
+
+        .week-divider {
+            width: 1px;
+            height: 40px;
+            background: var(--border-color);
+            margin: 0 15px;
+        }
+
+        /* --- MONEY TRACKER GRID (STACKED) --- */
+        .money-tracker {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .money-box {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .money-box .title {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .money-box .amount {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .target-box .amount {
+            color: var(--accent-1); 
+            text-shadow: 0 0 10px var(--accent-1);
+        }
+
+        .saved-box .amount {
+            color: var(--accent-2); 
+            text-shadow: 0 0 10px var(--accent-2);
+        }
+
+        .remaining-box {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(0, 0, 0, 0.2));
+            border: 1px solid var(--accent-3);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            width: 100%;
+        }
+
+        .remaining-box .title {
+            font-size: 14px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .remaining-box .amount {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-3); 
+            text-shadow: 0 0 15px var(--accent-3);
+            margin-top: 5px;
+        }
+
+        /* --- PROGRESS BAR --- */
+        .goal-progress-container {
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        
+        .goal-labels {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .progress-track {
+            background: var(--input-bg);
+            border-radius: 50px;
+            height: 24px;
+            padding: 3px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            width: 100%; 
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-2), var(--accent-1));
+            border-radius: 50px;
+            width: 0%;
+            transition: width 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 0 20px var(--accent-1);
+            position: relative;
+        }
+
+        /* --- FOOTER --- */
+        .app-footer {
+            text-align: center;
+            margin-top: auto;
+            padding-top: 40px;
+            padding-bottom: 30px;
+            animation: fadeInUp 1s ease 0.3s both;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .creator-badge {
+            display: inline-block;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+        }
+
+        .creator-badge strong {
+            color: var(--text-main);
+            font-weight: 800;
+        }
+
+        .hb-intelligence {
+            display: block;
+            margin-top: 15px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.8;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            from { box-shadow: 0 0 10px rgba(0, 243, 255, 0.1); }
+            to { box-shadow: 0 0 25px rgba(0, 243, 255, 0.4); }
+        }
+    </style>
+</head>
+<body data-theme="cyberpunk">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="dev-tag">Dev: JomexKing</div>
+        <button class="theme-toggle" onclick="cycleTheme()">
+            <span id="theme-icon">🌙</span> <span id="theme-name">Cyberpunk</span>
+        </button>
+    </div>
+
+    <header class="app-header">
+        <h1>Goal Achiever</h1>
+    </header>
+
+    <!-- PAYDAY CALCULATOR (TOP) -->
+    <div class="glass-card" style="animation-delay: 0.1s;">
+        <div class="section-title">Payday Calculator</div>
+        
+        <div class="form-group">
+            <label>Enter Your Weekly Salary ($)</label>
+            <input type="number" id="weekly-salary" placeholder="e.g. 700" oninput="calculateBudget()">
+        </div>
+
+        <div class="budget-grid">
+            <div class="mini-card glow-wife">
+                <div class="title">Wife's Needs</div>
+                <div class="amount" id="wife-budget">$0.00</div>
+                <div class="percent-tag">28.5%</div>
+            </div>
+            <div class="mini-card glow-personal">
+                <div class="title">Personal Needs</div>
+                <div class="amount" id="personal-budget">$0.00</div>
+                <div class="percent-tag">21.5%</div>
+            </div>
+        </div>
+
+        <div class="mini-card glow-savings" style="margin-bottom: 15px;">
+            <div class="title">Weekly Savings (The Rest)</div>
+            <div class="amount" id="weekly-savings">$0.00</div>
+            <div class="percent-tag">50%</div>
+        </div>
+
+        <!-- REQUIRED WEEKLY SAVINGS BOX -->
+        <div class="required-box">
+            <div class="title">Required Every Payday (To Hit $18k)</div>
+            <div class="amount" id="required-per-payday">$0.00</div>
+        </div>
+
+        <button class="btn-save-payday" onclick="logPayday()">Log Payday & Advance Week</button>
+    </div>
+
+    <!-- MAIN GOAL TRACKER (BOTTOM) -->
+    <div class="glass-card">
+        <div class="section-title">
+            <span>Payday Countdown</span>
+            <span style="color: var(--accent-1); font-size: 12px;">9 Months / 39 Weeks</span>
+        </div>
+
+        <!-- Week Counter -->
+        <div class="countdown-container">
+            <div class="week-display">
+                <div class="label">Current Week</div>
+                <div class="number" id="current-week-display">1</div>
+            </div>
+            <div class="week-divider"></div>
+            <div class="week-display">
+                <div class="label">Weeks Left</div>
+                <div class="number" id="weeks-left-display">38</div>
+            </div>
+        </div>
+
+        <!-- THE GOAL TRACKER SLOTS (NOW STACKED FULL WIDTH) -->
+        <div class="money-tracker">
+            <div class="money-box target-box">
+                <div class="title">Target Goal</div>
+                <div class="amount" id="target-display">$18,000.00</div>
+            </div>
+            <div class="money-box saved-box">
+                <div class="title">Total Saved</div>
+                <div class="amount" id="total-saved-display">$0.00</div>
+            </div>
+            <div class="remaining-box">
+                <div class="title">Amount Remaining to Goal</div>
+                <div class="amount" id="remaining-display">$18,000.00</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="goal-labels">
+            <span>Progress</span>
+            <span id="progress-percent-text">0%</span>
+        </div>
+        <div class="goal-progress-container">
+            <div class="progress-track">
+                <div class="progress-fill" id="main-progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-reset" onclick="resetAllData()">Reset All Data</button>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="creator-badge">
+            Created by <strong>JomexKing</strong>
+        </div>
+        <span class="hb-intelligence">Trials of HB Intelligence</span>
+    </footer>
+
+    <script>
+        // --- THEME LOGIC ---
+        const themes = ['cyberpunk', 'ocean', 'crimson'];
+        const themeNames = { cyberpunk: 'Cyberpunk', ocean: 'Ocean', crimson: 'Crimson' };
+        const themeIcons = { cyberpunk: '🌙', ocean: '☀️', crimson: '🔥' };
+        
+        let currentTheme = localStorage.getItem('goalAchiever_theme') || 'cyberpunk';
+
+        function applyTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            document.getElementById('theme-name').innerText = themeNames[theme];
+            document.getElementById('theme-icon').innerText = themeIcons[theme];
+            localStorage.setItem('goalAchiever_theme', theme);
+        }
+
+        function cycleTheme() {
+            let currentIndex = themes.indexOf(currentTheme);
+            let nextIndex = (currentIndex + 1) % themes.length;
+            currentTheme = themes[nextIndex];
+            applyTheme(currentTheme);
+        }
+
+        // --- PERCENTAGE CONFIGURATION ---
+        const WIFE_PERCENT = 0.285;     // 28.5%
+        const PERSONAL_PERCENT = 0.215; // 21.5%
+        const SAVINGS_PERCENT = 0.50;   // 50%
+        
+        const TARGET_GOAL = 18000;
+        const TIMEFRAME_MONTHS = 9;
+        const TOTAL_WEEKS = Math.round(TIMEFRAME_MONTHS * 4.33); // 39 Weeks
+        
+        const REQUIRED_WEEKLY_AMOUNT = TARGET_GOAL / TOTAL_WEEKS;
+
+        // --- CURRENCY FORMATTER FUNCTION ---
+        function formatMoney(amount) {
+            return '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        // --- STATE ---
+        let totalSaved = parseFloat(localStorage.getItem('goalAchiever_totalSaved')) || 0;
+        let currentWeek = parseInt(localStorage.getItem('goalAchiever_currentWeek')) || 1;
+
+        window.onload = () => {
+            applyTheme(currentTheme);
+            updateDashboard();
+            document.getElementById('weekly-salary').value = 700;
+            
+            document.getElementById('required-per-payday').innerText = formatMoney(REQUIRED_WEEKLY_AMOUNT);
+            
+            calculateBudget();
+        };
+
+        // --- CALCULATIONS ---
+        function calculateBudget() {
+            const salaryInput = document.getElementById('weekly-salary').value;
+            const salary = parseFloat(salaryInput) || 0;
+
+            if (salary <= 0) {
+                document.getElementById('wife-budget').innerText = formatMoney(0);
+                document.getElementById('personal-budget').innerText = formatMoney(0);
+                document.getElementById('weekly-savings').innerText = formatMoney(0);
+                return;
+            }
+
+            let wifeAllocation = salary * WIFE_PERCENT;
+            let personalAllocation = salary * PERSONAL_PERCENT;
+            let savingsAllocation = salary * SAVINGS_PERCENT;
+
+            document.getElementById('wife-budget').innerText = formatMoney(wifeAllocation);
+            document.getElementById('personal-budget').innerText = formatMoney(personalAllocation);
+            document.getElementById('weekly-savings').innerText = formatMoney(savingsAllocation);
+        }
+
+        // --- ACTIONS ---
+        function logPayday() {
+            const salaryInput = document.getElementById('weekly-salary').value;
+            const salary = parseFloat(salaryInput) || 0;
+            
+            if (salary <= 0) {
+                alert("Please enter a valid weekly salary first.");
+                return;
+            }
+
+            if (currentWeek > TOTAL_WEEKS) {
+                alert("You have completed the 9-month goal timeframe! 🎉");
+                return;
+            }
+
+            let savingsAllocation = salary * SAVINGS_PERCENT;
+
+            totalSaved += savingsAllocation;
+            currentWeek++;
+            
+            localStorage.setItem('goalAchiever_totalSaved', totalSaved);
+            localStorage.setItem('goalAchiever_currentWeek', currentWeek);
+            
+            const btn = document.querySelector('.btn-save-payday');
+            btn.innerText = "Week " + (currentWeek - 1) + " Logged! +" + formatMoney(savingsAllocation);
+            setTimeout(() => {
+                btn.innerText = "Log Payday & Advance Week";
+            }, 2500);
+
+            updateDashboard();
+            
+            // Scroll down to the tracker card smoothly
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function updateDashboard() {
+            let remaining = TARGET_GOAL - totalSaved;
+            if (remaining < 0) remaining = 0;
+
+            document.getElementById('target-display').innerText = formatMoney(TARGET_GOAL);
+            document.getElementById('total-saved-display').innerText = formatMoney(totalSaved);
+            document.getElementById('remaining-display').innerText = formatMoney(remaining);
+
+            let percent = (totalSaved / TARGET_GOAL) * 100;
+            if (percent > 100) percent = 100;
+            document.getElementById('main-progress-bar').style.width = percent + '%';
+            document.getElementById('progress-percent-text').innerText = percent.toFixed(1) + '%';
+
+            let weeksLeft = TOTAL_WEEKS - currentWeek + 1;
+            if (weeksLeft < 0) weeksLeft = 0;
+            
+            let displayWeek = currentWeek > TOTAL_WEEKS ? TOTAL_WEEKS : currentWeek;
+
+            document.getElementById('current-week-display').innerText = displayWeek;
+            document.getElementById('weeks-left-display').innerText = weeksLeft;
+            
+            if (currentWeek > TOTAL_WEEKS) {
+                document.getElementById('current-week-display').style.color = 'var(--accent-3)'; 
+                document.getElementById('weeks-left-display').style.color = 'var(--accent-3)';
+                document.getElementById('weeks-left-display').innerText = "0 🎉";
+            }
+        }
+
+        function resetAllData() {
+            if (confirm("Are you sure you want to reset your savings AND start back at Week 1?")) {
+                totalSaved = 0;
+                currentWeek = 1;
+                localStorage.setItem('goalAchiever_totalSaved', totalSaved);
+                localStorage.setItem('goalAchiever_currentWeek', currentWeek);
+                document.getElementById('weekly-salary').value = '';
+                calculateBudget();
+                updateDashboard();
+            }
+        }
+    </script>
+</body>
+</html>
